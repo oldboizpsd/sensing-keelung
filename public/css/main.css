@@ -1,8 +1,7 @@
 /* 字體：全部用思源黑體（Noto Sans TC，SIL OFL 授權，見 assets/fonts/OFL.txt）。
    只抽出常用字放進專案，展場沒網路、電腦沒裝字也能顯示。
-   重點用 Regular（400），次要的用 Light（300），不用更粗的字重。 */
-@font-face { font-family: "SK Sans"; font-weight: 300; src: url("../assets/fonts/NotoSansTC-Light.woff") format("woff"); font-display: swap; }
-@font-face { font-family: "SK Sans"; font-weight: 400; src: url("../assets/fonts/NotoSansTC-Regular.woff") format("woff"); font-display: swap; }
+   重點用 Regular（400），次要的用 Light（300），不用更粗的字重。
+   @font-face 寫在 main.js（本機讀 assets/fonts/，網頁版讀素材儲存庫）。 */
 
 :root {
   --ink: #e8ebee;

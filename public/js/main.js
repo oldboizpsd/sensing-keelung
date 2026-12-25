@@ -99,10 +99,10 @@ let camOK = false, lastVideoTime = -1, maskVersion = -1, lastMotionT = 0;
 let fps = 60, lastT = performance.now();
 const prevHands = new Map();
 
-// 網頁版的字體也從素材儲存庫讀（後面定義的 @font-face 會蓋過 main.css 裡的）
-if (MEDIA) {
-  const css = [300, 400].map((w) => `@font-face { font-family: "SK Sans"; font-weight: ${w}; src: url("${MEDIA}assets/fonts/NotoSansTC-${w === 300 ? 'Light' : 'Regular'}.woff") format("woff"); font-display: swap; }`).join('');
-  document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
+// 字體：本機讀 assets/fonts/，網頁版讀素材儲存庫（見 config.js 的 MEDIA）
+{
+  const face = (w, name) => `@font-face { font-family: "SK Sans"; font-weight: ${w}; src: url("${MEDIA}assets/fonts/NotoSansTC-${name}.woff") format("woff"); font-display: swap; }`;
+  document.head.insertAdjacentHTML('beforeend', `<style>${face(300, 'Light')}${face(400, 'Regular')}</style>`);
 }
 
 async function boot() {
