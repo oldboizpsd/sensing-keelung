@@ -1,6 +1,6 @@
 // 照片、聲音和文案。
 // 所有文案集中在這裡：場景的細節小字、乾麵的氣味字詞、提示和結尾的句子。
-// ⚠ assets/temp/ 底下都是暫用素材，換檔時檔名保持一樣就不用改程式（見 TEMP_ASSETS.md）。
+// 照片和聲音的出處見 素材來源.md。
 
 import { MEDIA } from './config.js';
 
@@ -38,10 +38,10 @@ export const SCENES = [
     left: 'market',
     right: 'road',
     photos: [
-      { src: T('miaokou_stall_1.jpg'), detail: '攤位前，大家站著等自己的那一碗。', focus: [0.55, 0.5], temp: true },
-      { src: T('miaokou_stall_2.jpg'), detail: '老闆一邊煎，一邊招呼客人。', focus: [0.42, 0.62], temp: true },
-      { src: T('noodle_shop.jpg'), detail: '小小的店面，大家擠在一起吃。', focus: [0.5, 0.45], temp: true },
-      { src: T('miaokou_temple.jpg'), detail: '廟前的燈籠下，有人慢慢走過。', focus: [0.5, 0.45], temp: true },
+      { src: T('miaokou_stall_1.jpg'), detail: '攤位前，大家站著等自己的那一碗。', focus: [0.55, 0.5] },
+      { src: T('miaokou_stall_2.jpg'), detail: '老闆一邊煎，一邊招呼客人。', focus: [0.42, 0.62] },
+      { src: T('noodle_shop.jpg'), detail: '小小的店面，大家擠在一起吃。', focus: [0.5, 0.45] },
+      { src: T('miaokou_temple.jpg'), detail: '廟前的燈籠下，有人慢慢走過。', focus: [0.5, 0.45] },
     ],
     fills: [P('a7c01261.jpg'), P('k2_2.jpg')],
   },
@@ -52,10 +52,10 @@ export const SCENES = [
     left: 'kanziding_call',
     right: 'sea',
     photos: [
-      { src: T('kanziding_3.jpg'), detail: '撐著透明傘的人，在魚攤前停下來。', focus: [0.3, 0.45], temp: true },
-      { src: T('kanziding_2.jpg'), detail: '叫賣聲裡，大家擠在攤子之間。', focus: [0.5, 0.55], temp: true },
-      { src: T('kanziding_4.jpg'), detail: '燈一盞一盞亮著，市場才剛開始。', focus: [0.5, 0.5], temp: true },
-      { src: T('kanziding_1.jpg'), detail: '凌晨的路面，還是濕的。', focus: [0.5, 0.25], temp: true },
+      { src: T('kanziding_3.jpg'), detail: '撐著透明傘的人，在魚攤前停下來。', focus: [0.3, 0.45] },
+      { src: T('kanziding_2.jpg'), detail: '叫賣聲裡，大家擠在攤子之間。', focus: [0.5, 0.55] },
+      { src: T('kanziding_4.jpg'), detail: '燈一盞一盞亮著，市場才剛開始。', focus: [0.5, 0.5] },
+      { src: T('kanziding_1.jpg'), detail: '凌晨的路面，還是濕的。', focus: [0.5, 0.25] },
     ],
     fills: [T('kanziding_fish_2.jpg'), P('a7c01243.jpg')],
   },
@@ -65,16 +65,15 @@ export const SCENES = [
     duration: 15,
     left: 'sea',
     right: null,
-    photos: [{ src: T('kanziding_1.jpg'), detail: '', focus: [0.5, 0.5], temp: true }],
+    photos: [{ src: T('kanziding_1.jpg'), detail: '', focus: [0.5, 0.5] }],
     fills: [P('k1_2.jpg')],
   },
 ];
 
-// 廟口點菜後出現的乾麵（暫用照片）
+// 廟口點菜後出現的乾麵
 export const NOODLE = {
   src: T('noodle_1.jpg'),
   focus: [0.5, 0.55],
-  temp: true,
   smells: ['蔥', '豬油', '熱湯', '雨後潮濕的騎樓'],
   line: '和爸爸吃完這碗，才走去買飲料。',
 };

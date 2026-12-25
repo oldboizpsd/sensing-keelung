@@ -87,7 +87,7 @@ public/js/
   icons.js             提示和操作說明用的圖示（Phosphor Icons）
   debug.js             除錯畫面
 public/assets/photos/  我拍的照片
-public/assets/temp/    暫用素材，出處見 TEMP_ASSETS.md
+public/assets/temp/    取自網路的照片和聲音，出處見 素材來源.md
 public/assets/fonts/   思源黑體（常用字子集）和授權
 public/assets/icons/   圖示的授權
 ```
