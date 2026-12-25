@@ -103,6 +103,16 @@ export const CONFIG = {
     sfx: 0.7,
   },
 
+  // 網頁版從 CDN 讀 MediaPipe 和模型（GitHub Pages 在臺灣常常很慢）。版本要跟 package-lock.json 一樣
+  cdn: {
+    mediapipe: 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/',
+    models: {
+      'face_landmarker.task': 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
+      'selfie_segmenter.tflite': 'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite',
+      'gesture_recognizer.task': 'https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task',
+    },
+  },
+
   // 沒有偵測模型時，用動作量猜有沒有人
   fallbackPresenceSeconds: 6,
 };

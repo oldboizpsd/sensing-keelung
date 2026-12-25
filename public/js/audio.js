@@ -26,7 +26,9 @@ export class AudioEngine {
   }
 
   _loop(src) {
-    const el = new Audio(src);
+    const el = new Audio();
+    el.crossOrigin = 'anonymous'; // 網頁版從 CDN 來，要這樣才接得上 Web Audio
+    el.src = src;
     el.loop = true;
     el.preload = 'auto';
     const node = this.ctx.createMediaElementSource(el);

@@ -25,6 +25,7 @@ const photoOf = (scene, photo) => (photo === -1 ? NOODLE : SCENES[scene].photos[
 function loadImage(src) {
   return new Promise((resolve) => {
     const img = new Image();
+    img.crossOrigin = 'anonymous'; // 網頁版的照片從 CDN 來，要這樣才能畫進 WebGL
     img.onload = () => resolve(img);
     img.onerror = () => { console.warn('載入失敗：' + src); resolve(null); };
     img.src = src;

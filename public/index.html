@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="data:," />
   <title>感覺一座城市｜Sensing Keelung</title>
+  <script>
+    // 網頁版：GitHub Pages 在臺灣常常很慢，改從 jsDelivr 讀同一份檔案。
+    // __COMMIT__ 會在發佈時換成這次的版本號（.github/workflows/pages.yml）；在自己電腦上跑時不會換，就照常讀本機檔案。
+    if (location.hostname.endsWith('github.io') && !'__COMMIT__'.startsWith('__')) {
+      document.write('<base href="https://cdn.jsdelivr.net/gh/oldboizpsd/sensing-keelung@__COMMIT__/public/">');
+    }
+  </script>
   <link rel="stylesheet" href="css/main.css" />
 </head>
 <body>

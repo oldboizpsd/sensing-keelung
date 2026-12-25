@@ -1,9 +1,12 @@
 import { CONFIG } from './config.js';
 
 // MediaPipe：臉（找主角、算轉頭）＋手（擦玻璃、握拳）＋人形分割（畫輪廓）。
-// 模型放在 public/vendor/mediapipe（npm run setup 下載），展場不需要網路。
+// 展場：模型放在 public/vendor/mediapipe（npm run setup 下載），不需要網路。
+// 網頁版（GitHub Pages）：從 CDN 讀，見 config.js 的 cdn。
 // 所有座標都是「影片座標」：0–1，左上角是 (0,0)，還沒鏡像。
-const BASE = new URL('../vendor/mediapipe/', import.meta.url).href;
+const WEB = location.hostname.endsWith('github.io');
+const BASE = WEB ? CONFIG.cdn.mediapipe : new URL('../vendor/mediapipe/', import.meta.url).href;
+const model = (file) => (WEB ? CONFIG.cdn.models[file] : BASE + 'models/' + file);
 
 export class Tracking {
   constructor() {
@@ -39,14 +42,14 @@ export class Tracking {
         }
       };
       this.faceLandmarker = await make(vision.FaceLandmarker, {
-        baseOptions: { modelAssetPath: BASE + 'models/face_landmarker.task' },
+        baseOptions: { modelAssetPath: model('face_landmarker.task') },
         runningMode: 'VIDEO',
         numFaces: 3,
         minFaceDetectionConfidence: 0.5,
         minTrackingConfidence: 0.5,
       });
       this.segmenter = await make(vision.ImageSegmenter, {
-        baseOptions: { modelAssetPath: BASE + 'models/selfie_segmenter.tflite' },
+        baseOptions: { modelAssetPath: model('selfie_segmenter.tflite') },
         runningMode: 'VIDEO',
         outputCategoryMask: false,
         outputConfidenceMasks: true,
@@ -54,7 +57,7 @@ export class Tracking {
       this.ready = true;
       // 手勢模型比較大，晚一點載入，不擋主畫面
       this.gestures = await make(vision.GestureRecognizer, {
-        baseOptions: { modelAssetPath: BASE + 'models/gesture_recognizer.task' },
+        baseOptions: { modelAssetPath: model('gesture_recognizer.task') },
         runningMode: 'VIDEO',
         numHands: 2,
         minHandDetectionConfidence: 0.5,
