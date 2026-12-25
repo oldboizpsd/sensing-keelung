@@ -1,6 +1,5 @@
 # 推上 GitHub 後自動做成網頁版（GitHub Pages）。
-# GitHub Pages 在臺灣常常很慢，所以網頁版的檔案實際上從 jsDelivr（這次的版本號）讀，
-# MediaPipe 和模型從 jsDelivr、Google 的 CDN 讀（見 public/index.html、public/js/config.js）。
+# 最大的 MediaPipe 和模型（三十幾 MB）不放在這裡，網頁版從 jsDelivr、Google 的 CDN 讀（見 public/js/config.js）。
 # 網頁版沒有本機伺服器：卡片照樣會出現，但不會存檔、也沒有 QR code。
 name: 發佈網頁版
 
@@ -23,7 +22,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sed -i "s/__COMMIT__/${GITHUB_SHA}/g" public/index.html
       - run: touch public/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

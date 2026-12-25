@@ -27,7 +27,7 @@ export class AudioEngine {
 
   _loop(src) {
     const el = new Audio();
-    el.crossOrigin = 'anonymous'; // 網頁版從 CDN 來，要這樣才接得上 Web Audio
+    el.crossOrigin = 'anonymous'; // 聲音如果來自別的網域，要這樣才接得上 Web Audio
     el.src = src;
     el.loop = true;
     el.preload = 'auto';

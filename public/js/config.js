@@ -103,7 +103,7 @@ export const CONFIG = {
     sfx: 0.7,
   },
 
-  // 網頁版從 CDN 讀 MediaPipe 和模型（GitHub Pages 在臺灣常常很慢）。版本要跟 package-lock.json 一樣
+  // 網頁版從 CDN 讀 MediaPipe 和模型（三十幾 MB，從 GitHub Pages 讀太慢）。版本要跟 package-lock.json 一樣
   cdn: {
     mediapipe: 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/',
     models: {
