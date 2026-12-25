@@ -90,15 +90,15 @@ function cardPage(id, exists) {
     : `<p class="question">這張卡已經收起來了。</p><p class="quiet">卡片只保留最新的 ${MAX_CARDS} 張。</p>`;
   return `<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>感覺一座城市</title><style>
-body{margin:0;background:#07090c;color:#e8ebee;font-family:"PingFang TC","Noto Sans TC",sans-serif;text-align:center;padding:28px 20px 48px}
-h1{font-family:"Songti TC","Noto Serif TC",serif;font-weight:500;letter-spacing:.2em;font-size:22px;margin:0 0 4px}
+body{margin:0;background:#07090c;color:#e8ebee;font-family:"PingFang TC","Noto Sans TC",sans-serif;font-weight:300;text-align:center;padding:28px 20px 48px}
+h1{font-weight:400;letter-spacing:.2em;font-size:22px;margin:0 0 4px}
 .en{color:#7fe6c8;letter-spacing:.35em;font-size:11px;margin:0 0 24px}
 img{width:100%;max-width:420px;border:1px solid rgba(232,235,238,.25)}
 .tip{margin:14px 0}.quiet{color:rgba(232,235,238,.55);font-size:13px}
-.btn{display:inline-block;margin:8px 0;padding:12px 22px;border-radius:24px;background:#7fe6c8;color:#07090c;text-decoration:none;font-weight:600}
+.btn{display:inline-block;margin:8px 0;padding:12px 22px;border-radius:24px;background:#7fe6c8;color:#07090c;text-decoration:none;font-weight:400}
 .btn.ghost{background:none;color:#7fe6c8;border:1px solid #7fe6c8}
 hr{border:0;border-top:1px solid rgba(232,235,238,.15);margin:28px auto;max-width:420px}
-.question{font-family:"Songti TC","Noto Serif TC",serif;font-size:18px;line-height:1.7;margin:28px auto 0;max-width:340px}
+.question{font-size:18px;line-height:1.7;margin:28px auto 0;max-width:340px}
 </style></head><body><h1>感覺一座城市</h1><p class="en">SENSING KEELUNG</p>${body}</body></html>`;
 }
 

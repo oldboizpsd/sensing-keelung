@@ -132,7 +132,7 @@ export class Overlay {
       if (w.t > w.life) return false;
       const a = Math.min(1, w.t / 1.2) * Math.min(1, (w.life - w.t) / 1.5);
       const size = Math.round((w.center ? 1.6 : 2.4) * w.size * W / 100);
-      ctx.font = `${size}px "Songti TC", "Noto Serif TC", "Noto Serif CJK TC", serif`;
+      ctx.font = `300 ${size}px "SK Sans", "Noto Sans TC", "PingFang TC", sans-serif`;
       ctx.fillStyle = `rgba(240,240,235,${a * 0.95})`;
       ctx.shadowColor = 'rgba(0,0,0,0.8)';
       ctx.shadowBlur = 16;

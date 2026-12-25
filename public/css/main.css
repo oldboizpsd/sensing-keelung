@@ -1,21 +1,21 @@
-/* 字體：淚滴體（標題、小字、問題）和日花（操作提示）。
-   字體檔是 justfont 的個人授權，不放進 GitHub，只放在展場電腦的 public/assets/fonts/；
-   沒有字體檔時（例如網頁版）會改用後面的備用字體。 */
-@font-face { font-family: "SK Tears"; src: local("tearsfont-vf-1.2-Variable"), url("../assets/fonts/tearsfont-vf.otf") format("opentype"); font-display: swap; }
-@font-face { font-family: "SK Rihua"; src: local("lithue-1.1-Regular"), url("../assets/fonts/rihua.otf") format("opentype"); font-display: swap; }
+/* 字體：全部用思源黑體（Noto Sans TC，SIL OFL 授權，見 assets/fonts/OFL.txt）。
+   只抽出常用字放進專案，展場沒網路、電腦沒裝字也能顯示。
+   重點用 Regular（400），次要的用 Light（300），不用更粗的字重。 */
+@font-face { font-family: "SK Sans"; font-weight: 300; src: url("../assets/fonts/NotoSansTC-Light.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "SK Sans"; font-weight: 400; src: url("../assets/fonts/NotoSansTC-Regular.woff") format("woff"); font-display: swap; }
 
 :root {
   --ink: #e8ebee;
   --quiet: rgba(232, 235, 238, 0.55);
   --accent: #7fe6c8;
-  --serif: "SK Tears", "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", "PMingLiU", serif;
-  --hand: "SK Rihua", "Noto Sans TC", "PingFang TC", "Heiti TC", sans-serif;
-  --sans: "Noto Sans TC", "PingFang TC", "Heiti TC", sans-serif;
+  --sans: "SK Sans", "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Heiti TC", sans-serif;
+  --regular: 400; /* 重點 */
+  --light: 300; /* 次要 */
 }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: #07090c; overflow: hidden; cursor: none; }
-body { font-family: var(--sans); color: var(--ink); }
+body { font-weight: var(--light); color: var(--ink); }
 
 #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
 #fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; }
@@ -33,18 +33,20 @@ body { font-family: var(--sans); color: var(--ink); }
 #hint {
   position: fixed; left: 50%; bottom: 8vh; transform: translateX(-50%);
   display: flex; align-items: center; gap: 1.1em;
-  font-family: var(--hand); font-size: clamp(22px, 2.4vw, 40px); letter-spacing: 0.1em;
+  font-weight: var(--regular); font-size: clamp(22px, 2.4vw, 40px); letter-spacing: 0.1em;
   padding: 0.7em 1.4em; border-radius: 999px;
   background: rgba(7, 9, 12, 0.62); box-shadow: 0 0 60px 30px rgba(7, 9, 12, 0.35);
   opacity: 0; transition: opacity 0.9s ease;
   white-space: nowrap;
 }
 #hint.on { opacity: 1; }
-#hint .icon { width: 1.9em; height: 1.9em; flex: none; animation: nudge 1.6s ease-in-out infinite; }
+#hint .icons { font-size: 1.9em; flex: none; animation: nudge 1.6s ease-in-out infinite; }
 
-/* 線條圖示（icons.js） */
-.icon { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.icon .a { stroke: var(--accent); }
+/* 圖示（icons.js）：主圖示白色，輔助的小圖示用強調色 */
+.icons { display: inline-flex; align-items: center; gap: 0.05em; }
+.icon { width: 1em; height: 1em; fill: var(--ink); }
+.icon.a { fill: var(--accent); width: 0.62em; height: 0.62em; }
+.icon.flip { transform: scaleX(-1); }
 @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8%); } }
 
 /* 沒有人時的操作說明 */
@@ -54,19 +56,19 @@ body { font-family: var(--sans); color: var(--ink); }
   opacity: 0; transition: opacity 1.2s ease; pointer-events: none;
 }
 #guide.on { opacity: 1; }
-#guide h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.6vw, 64px); letter-spacing: 0.2em; margin: 0 0 6vh; }
-#guide ol { list-style: none; display: flex; gap: 4vw; margin: 0; padding: 0; }
-#guide li { width: 15vw; display: flex; flex-direction: column; align-items: center; text-align: center; }
+#guide h2 { font-weight: var(--regular); font-size: clamp(30px, 3.6vw, 64px); letter-spacing: 0.2em; margin: 0 0 6vh; }
+#guide ol { list-style: none; display: flex; gap: 2vw; margin: 0; padding: 0; }
+#guide li { width: 19vw; display: flex; flex-direction: column; align-items: center; text-align: center; }
 #guide li .no { font-size: clamp(12px, 1vw, 18px); color: var(--accent); letter-spacing: 0.2em; }
-#guide li .icon { width: 7vw; height: 7vw; margin: 1.6vh 0 2vh; }
-#guide li p { font-family: var(--hand); font-size: clamp(16px, 1.5vw, 28px); line-height: 1.5; letter-spacing: 0.08em; margin: 0; }
-#guide .call { font-family: var(--hand); font-size: clamp(20px, 2vw, 34px); letter-spacing: 0.2em; color: var(--accent); margin: 7vh 0 0; animation: breathe 2.4s ease-in-out infinite; }
+#guide li .icons { font-size: 6vw; height: 7vw; margin: 1.6vh 0 2vh; }
+#guide li p { font-size: clamp(16px, 1.5vw, 28px); line-height: 1.5; letter-spacing: 0.08em; margin: 0; }
+#guide .call { font-weight: var(--regular); font-size: clamp(20px, 2vw, 34px); letter-spacing: 0.2em; color: var(--accent); margin: 7vh 0 0; animation: breathe 2.4s ease-in-out infinite; }
 @keyframes breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
 
 /* 細節小字：出現在對焦點附近，像在照片旁邊寫的註記 */
 #detail {
   position: fixed; max-width: 32vw;
-  font-family: var(--serif); font-size: clamp(16px, 1.45vw, 26px); line-height: 1.6; letter-spacing: 0.06em;
+  font-size: clamp(16px, 1.45vw, 26px); line-height: 1.6; letter-spacing: 0.06em;
   text-shadow: 0 1px 14px rgba(0, 0, 0, 0.9);
   padding-left: 14px; border-left: 1px solid rgba(127, 230, 200, 0.7);
   opacity: 0; transform: translateY(8px); transition: opacity 1.2s ease, transform 1.2s ease;
@@ -86,13 +88,13 @@ body { font-family: var(--sans); color: var(--ink); }
 /* 結尾的問題 */
 #question {
   position: fixed; left: 50%; top: 44%; transform: translate(-50%, -50%); width: min(80vw, 1100px); text-align: center;
-  font-family: var(--serif); text-shadow: 0 2px 24px rgba(0, 0, 0, 0.9); padding: 6vh 4vw;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.9); padding: 6vh 4vw;
   background: radial-gradient(ellipse at center, rgba(7, 9, 12, 0.72) 0%, rgba(7, 9, 12, 0.45) 45%, rgba(7, 9, 12, 0) 72%);
   opacity: 0; transition: opacity 1.2s ease; pointer-events: none;
 }
 #question.on { opacity: 1; }
-#question p { font-size: clamp(24px, 2.6vw, 46px); line-height: 1.6; letter-spacing: 0.08em; margin: 0 0 1.2vh; }
-#question small { font-family: var(--sans); font-size: clamp(14px, 1.1vw, 20px); color: var(--accent); letter-spacing: 0.2em; }
+#question p { font-weight: var(--regular); font-size: clamp(24px, 2.6vw, 46px); line-height: 1.6; letter-spacing: 0.08em; margin: 0 0 1.2vh; }
+#question small { font-size: clamp(14px, 1.1vw, 20px); color: var(--accent); letter-spacing: 0.2em; }
 
 /* 結尾的卡片和 QR code */
 #ending {
@@ -102,12 +104,12 @@ body { font-family: var(--sans); color: var(--ink); }
 #ending.on { opacity: 1; }
 #ending .card { height: 82vh; border: 1px solid rgba(232, 235, 238, 0.35); box-shadow: 0 12px 60px rgba(0, 0, 0, 0.7); }
 #ending .side { display: flex; flex-direction: column; gap: 3vh; max-width: 36vw; }
-#ending h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3vw, 54px); letter-spacing: 0.15em; margin: 0; }
+#ending h2 { font-weight: var(--regular); font-size: clamp(28px, 3vw, 54px); letter-spacing: 0.15em; margin: 0; }
 #ending .qrs { display: flex; gap: 2.4vw; }
 #ending figure { margin: 0; text-align: center; }
 #ending figure svg { width: 22vh; height: 22vh; display: block; border-radius: 6px; }
 #ending figcaption { margin-top: 1.4vh; font-size: clamp(14px, 1.1vw, 20px); letter-spacing: 0.06em; }
-#ending .fail { font-family: var(--serif); font-size: clamp(18px, 1.6vw, 28px); }
+#ending .fail { font-size: clamp(18px, 1.6vw, 28px); }
 #ending-count { color: var(--quiet); font-size: clamp(12px, 0.95vw, 16px); letter-spacing: 0.15em; margin: 0; }
 
 /* 握拳收集：右邊一排 */
@@ -140,5 +142,5 @@ body { font-family: var(--sans); color: var(--ink); }
 #debug canvas { width: 320px; height: 180px; display: block; background: #000; border-radius: 4px; }
 #debug-info div { display: flex; justify-content: space-between; padding: 2px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
 #debug-info span { color: var(--quiet); }
-#debug-info b { font-weight: 500; color: var(--accent); }
+#debug-info b { font-weight: var(--regular); color: var(--accent); }
 #debug p { color: var(--quiet); margin: 8px 0 0; }

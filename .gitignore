@@ -1,7 +1,8 @@
 node_modules/
 public/vendor/
-# 字體是個人授權，不能散布
-public/assets/fonts/*.otf
+# 個人授權的字體不能散布，不要放進專案
+*.otf
+*.ttf
 .DS_Store
 ._*
 cards/

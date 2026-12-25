@@ -69,16 +69,18 @@ public/js/
   qr.js                QR code 產生器
   hints.js             什麼時候出現哪一句提示
   ui.js                畫面上的字：操作說明、提示、細節小字、手的位置
-  icons.js             提示用的線條圖示
+  icons.js             提示和操作說明用的圖示（Phosphor Icons）
   debug.js             除錯畫面
 public/assets/photos/  我拍的照片
 public/assets/temp/    暫用素材，出處見 TEMP_ASSETS.md
-public/assets/fonts/   字體（不在 GitHub 上，見下面）
+public/assets/fonts/   思源黑體（常用字子集）和授權
+public/assets/icons/   圖示的授權
 ```
 
-## 字體
+## 字體和圖示
 
-標題、小字和問題用 justfont 的 **tearsfont**，操作提示用 justfont 的 **日花**。兩套都是個人授權，不能散布，所以字體檔不放進 GitHub。要在自己的電腦上顯示，把字體檔放進 `public/assets/fonts/`，檔名為 `tearsfont-vf.otf` 和 `rihua.otf`，或直接安裝在系統裡。沒有字體檔時會自動改用思源宋體／黑體。
+- **字體**：全部用思源黑體（Noto Sans TC），重點用 Regular，次要的用 Light。授權是 SIL Open Font License，可以放進專案。只抽出常用的 5500 多個字，做成 `public/assets/fonts/` 裡的兩個 WOFF 檔，展場沒網路、電腦沒裝這套字也能正常顯示。授權全文在 `public/assets/fonts/OFL.txt`。
+- **圖示**：用 Phosphor Icons（regular），MIT 授權。用到的 13 個圖示直接寫在 `public/js/icons.js` 裡，不用連網。授權全文在 `public/assets/icons/LICENSE`。
 
 ## 除錯
 
