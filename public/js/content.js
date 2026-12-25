@@ -2,8 +2,11 @@
 // 所有文案集中在這裡：場景的細節小字、乾麵的氣味字詞、提示和結尾的句子。
 // ⚠ assets/temp/ 底下都是暫用素材，換檔時檔名保持一樣就不用改程式（見 TEMP_ASSETS.md）。
 
-const P = (f) => `assets/photos/${f}`;
-const T = (f) => `assets/temp/photos/${f}`;
+import { MEDIA } from './config.js';
+
+const P = (f) => `${MEDIA}assets/photos/${f}`;
+const T = (f) => `${MEDIA}assets/temp/photos/${f}`;
+const A = (f) => `${MEDIA}assets/temp/audio/${f}`;
 
 // 三個場景＋天亮。觀眾待越久，夜越深。duration 是秒數（只在有人時計時）。
 // left / right：轉頭時聽到的兩邊聲音（見 AUDIO）
@@ -78,22 +81,22 @@ export const NOODLE = {
 
 // 長的環境音（用串流播放）
 export const AUDIO = {
-  rain: 'assets/temp/audio/rain.mp3', // 底層雨聲，一直都在
-  rain2: 'assets/temp/audio/rain.mp3', // 街頭左邊（同一個檔，從別的地方開始播）
-  road: 'assets/temp/audio/road.mp3',
-  market: 'assets/temp/audio/market.mp3',
-  kanziding_call: 'assets/temp/audio/kanziding_call.mp3',
-  sea: 'assets/temp/audio/sea.mp3',
-  wipe: 'assets/temp/audio/wipe_glass.mp3',
-  rainHand: 'assets/temp/audio/rain.mp3', // 接雨：雨打在手上（同一個檔，濾波成比較近、比較脆的聲音）
+  rain: A('rain.mp3'), // 底層雨聲，一直都在
+  rain2: A('rain.mp3'), // 街頭左邊（同一個檔，從別的地方開始播）
+  road: A('road.mp3'),
+  market: A('market.mp3'),
+  kanziding_call: A('kanziding_call.mp3'),
+  sea: A('sea.mp3'),
+  wipe: A('wipe_glass.mp3'),
+  rainHand: A('rain.mp3'), // 接雨：雨打在手上（同一個檔，濾波成比較近、比較脆的聲音）
 };
 
 // 短音效（一次載入）
 export const SFX = {
-  fist: 'assets/temp/audio/fist.mp3',
-  plate: 'assets/temp/audio/plate.mp3',
-  noodle: 'assets/temp/audio/noodle_eat.mp3',
-  wind: 'assets/temp/audio/wind.mp3',
+  fist: A('fist.mp3'),
+  plate: A('plate.mp3'),
+  noodle: A('noodle_eat.mp3'),
+  wind: A('wind.mp3'),
 };
 
 export const COPY = {

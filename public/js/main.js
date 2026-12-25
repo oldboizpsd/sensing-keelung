@@ -1,4 +1,4 @@
-import { CONFIG } from './config.js';
+import { CONFIG, MEDIA } from './config.js';
 import { SCENES, NOODLE, COPY } from './content.js';
 import { startCamera } from './camera.js';
 import { Motion } from './motion.js';
@@ -98,6 +98,12 @@ const state = {
 let camOK = false, lastVideoTime = -1, maskVersion = -1, lastMotionT = 0;
 let fps = 60, lastT = performance.now();
 const prevHands = new Map();
+
+// 網頁版的字體也從素材儲存庫讀（後面定義的 @font-face 會蓋過 main.css 裡的）
+if (MEDIA) {
+  const css = [300, 400].map((w) => `@font-face { font-family: "SK Sans"; font-weight: ${w}; src: url("${MEDIA}assets/fonts/NotoSansTC-${w === 300 ? 'Light' : 'Regular'}.woff") format("woff"); font-display: swap; }`).join('');
+  document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
+}
 
 async function boot() {
   ui.showGuide(true);

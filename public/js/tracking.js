@@ -1,10 +1,9 @@
-import { CONFIG } from './config.js';
+import { CONFIG, WEB } from './config.js';
 
 // MediaPipe：臉（找主角、算轉頭）＋手（擦玻璃、握拳）＋人形分割（畫輪廓）。
 // 展場：模型放在 public/vendor/mediapipe（npm run setup 下載），不需要網路。
 // 網頁版（GitHub Pages）：從 CDN 讀，見 config.js 的 cdn。
 // 所有座標都是「影片座標」：0–1，左上角是 (0,0)，還沒鏡像。
-const WEB = location.hostname.endsWith('github.io');
 const BASE = WEB ? CONFIG.cdn.mediapipe : new URL('../vendor/mediapipe/', import.meta.url).href;
 const model = (file) => (WEB ? CONFIG.cdn.models[file] : BASE + 'models/' + file);
 

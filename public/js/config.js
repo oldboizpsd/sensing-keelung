@@ -1,4 +1,9 @@
 // 所有可以調的數字都在這裡。到現場覺得太敏感／太遲鈍，改這裡就好。
+
+// 網頁版（GitHub Pages）在臺灣常常很慢，所以照片、聲音和字體改從 jsDelivr 讀另一個素材儲存庫
+// （github.com/oldboizpsd/sensing-keelung-media，環境音剪短、壓小過）。在自己電腦上跑時讀本機的 public/assets/。
+export const WEB = location.hostname.endsWith('github.io');
+export const MEDIA = WEB ? 'https://cdn.jsdelivr.net/gh/oldboizpsd/sensing-keelung-media@main/' : '';
 export const CONFIG = {
   camera: { width: 1280, height: 720 },
   mirror: true, // 畫面像鏡子一樣左右相反

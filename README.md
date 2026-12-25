@@ -6,7 +6,7 @@
 
 網頁版：https://oldboizpsd.github.io/sensing-keelung/ （電腦版 Chrome，允許相機和麥克風，點一下畫面讓聲音出來）
 
-GitHub Pages 在臺灣有時很慢，網頁版的照片和聲音可能要等一陣子才出來（辨識模型改從 CDN 讀，不受影響）。展場和老師檢查時，建議用下面「怎麼跑」的本機版。
+GitHub Pages 在臺灣有時很慢，所以網頁版的照片、聲音和字體從 jsDelivr 讀另一個素材儲存庫 [sensing-keelung-media](https://github.com/oldboizpsd/sensing-keelung-media)（環境音剪成 4 分鐘、單聲道），辨識模型從 jsDelivr 和 Google 的 CDN 讀。網頁版沒有本機伺服器，天亮的卡片不會存檔、也沒有 QR code，完整體驗請用下面的本機版。
 
 ## 怎麼玩
 
