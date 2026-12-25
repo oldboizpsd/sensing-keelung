@@ -13,11 +13,12 @@ if ! command -v node >/dev/null 2>&1; then
   exit 1
 fi
 echo "✓ Node.js $(node -v)"
-if [ ! -d node_modules/@mediapipe/tasks-vision ]; then
-  echo "… 第一次使用：安裝套件（需要網路）"
-  npm install --no-audit --no-fund || { echo "✗ npm install 失敗，請確認網路連線後再試一次"; read -p "按 Enter 關閉"; exit 1; }
-fi
-if [ ! -f public/vendor/mediapipe/models/selfie_segmenter.tflite ] || [ ! -f public/vendor/mediapipe/vision_bundle.mjs ]; then
+# 已經有 public/vendor（模型）就直接啟動；沒有才安裝套件、下載模型（需要網路，只做一次）
+if [ ! -f public/vendor/mediapipe/models/gesture_recognizer.task ] || [ ! -f public/vendor/mediapipe/vision_bundle.mjs ]; then
+  if [ ! -d node_modules/@mediapipe/tasks-vision ]; then
+    echo "… 第一次使用：安裝套件（需要網路）"
+    npm install --no-audit --no-fund || { echo "✗ npm install 失敗，請確認網路連線後再試一次"; read -p "按 Enter 關閉"; exit 1; }
+  fi
   echo "… 第一次使用：下載 MediaPipe 模型（需要網路）"
   npm run setup || { echo "✗ 下載失敗，請確認網路連線後再試一次"; read -p "按 Enter 關閉"; exit 1; }
 fi
