@@ -107,15 +107,15 @@ async function boot() {
     const im = await loadImage(src);
     if (im) { images.set(src, im); renderer.photo(im); }
   };
-  // 第一張照片一載好就開始畫，其他照片、鏡頭和辨識模型都在背後載入，不讓觀眾乾等
-  await Promise.all([load(SCENES[0].photos[0].src), load(SCENES[0].fills[0])]);
+  // 馬上開始畫、開鏡頭、載辨識模型；照片在背後照順序載，先用到的先到。
+  // 照片還沒到的時候畫面是暗的，但偵測和操作說明照常運作，不讓觀眾乾等。
   requestAnimationFrame(frame);
   startCamera(video).then((ok) => { camOK = !!ok; });
   tracking.init();
   mic.start();
   audio.resume();
-  const rest = [NOODLE.src, ...SCENES.flatMap((s) => [...s.photos.map((p) => p.src), ...s.fills])];
-  for (const src of rest) await load(src); // 照順序載，先用到的先到
+  const order = [SCENES[0].photos[0].src, SCENES[0].fills[0], NOODLE.src, ...SCENES.flatMap((s) => [...s.photos.map((p) => p.src), ...s.fills])];
+  for (const src of order) await load(src);
 }
 
 function setPhase(p, now) {
