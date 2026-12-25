@@ -84,6 +84,8 @@ export class Ending {
   async _makeCard() {
     let n = '';
     try { n = (await (await fetch('/api/visitor', { method: 'POST' })).json()).n; } catch (e) { /* 沒有伺服器也照樣做卡片 */ }
+    // canvas 不會自己等字體，先載好再畫
+    await document.fonts.load('68px "SK Tears"').catch(() => {});
     const card = compose(this.frame, this.info, n);
     const img = card.toDataURL('image/png');
     let url = null;
@@ -134,11 +136,11 @@ function compose(frame, info, n) {
   g.addColorStop(0, 'rgba(7,9,12,0)'); g.addColorStop(0.45, 'rgba(7,9,12,0.8)'); g.addColorStop(1, 'rgba(7,9,12,0.95)');
   x.fillStyle = g; x.fillRect(0, H - 760, W, 760);
 
-  const serif = '"Songti TC", "Noto Serif TC", "Noto Serif CJK TC", serif';
+  const serif = '"SK Tears", "Songti TC", "Noto Serif TC", "Noto Serif CJK TC", serif';
   const sans = '"PingFang TC", "Noto Sans TC", sans-serif';
   x.textAlign = 'center';
   x.fillStyle = '#e8ebee';
-  x.font = `500 68px ${serif}`;
+  x.font = `68px ${serif}`;
   x.fillText('感覺一座城市', W / 2, 150);
   x.fillStyle = '#7fe6c8';
   x.font = `600 24px ${sans}`;
@@ -161,7 +163,7 @@ function compose(frame, info, n) {
   });
 
   x.fillStyle = '#f0f0eb';
-  x.font = `500 54px ${serif}`;
+  x.font = `54px ${serif}`;
   x.fillText(COPY.cardLine[(info && info.reached) || 'street'] || COPY.cardLine.street, W / 2, H - 250);
   x.fillStyle = 'rgba(232,235,238,0.45)';
   x.font = `24px ${sans}`;

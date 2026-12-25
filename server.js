@@ -76,7 +76,7 @@ function prune() {
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-// 手機上看到的卡片頁（文案是 Claude 草稿）
+// 手機上看到的卡片頁
 function cardPage(id, exists) {
   const body = exists
     ? `<img src="/cards/${esc(id)}.png" alt="你的基隆卡片">

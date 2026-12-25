@@ -82,6 +82,8 @@ const state = {
   point: { hold: 0, x: 0, y: 0 },
   noodle: null, // { t, density, cleared, clearedAt }
   noodleDone: false,
+  handSeen: false, // 這位觀眾的手有沒有被鏡頭看到過
+  turnDone: false, // 有沒有轉過頭
   shutter: null, // { phase, v, t }
   ambientMul: 1,
   ghostAt: 0,
@@ -97,7 +99,7 @@ let fps = 60, lastT = performance.now();
 const prevHands = new Map();
 
 async function boot() {
-  ui.setHint(COPY.idle);
+  ui.showGuide(true);
   ui.setScene(SCENES[0].title);
   const srcs = new Set([NOODLE.src]);
   for (const s of SCENES) {
@@ -126,6 +128,7 @@ function newVisitor(now) {
   Object.assign(state, {
     scene: 0, photo: 0, sceneTime: 0, exploreSeconds: 0, fade: null, shownAt: now, revealed: false, dawn: 0,
     catchHold: 0, catchAmount: 0, catchDone: false, noodle: null, noodleDone: false, shutter: null,
+    handSeen: false, turnDone: false,
   });
   state.point.hold = 0;
   fog.reset(0.3);
@@ -384,6 +387,9 @@ function frame(now) {
     }
   }
   ui.setHands(hands, present && state.phase !== 'idle' && !ending.active);
+  if (exploring && hands.length) state.handSeen = true;
+  if (exploring && Math.abs(yaw) > 0.5) state.turnDone = true;
+  ui.showGuide(state.phase === 'idle');
 
   // ---- 11. 天亮 → 結尾 ----
   if (curScene.id === 'dawn' && exploring && !ending.active && ending.stage !== 'done' && state.sceneTime > 1.5 && !state.shutter) {
@@ -413,6 +419,8 @@ function frame(now) {
     sceneChangedTo: state.sceneChangedTo,
     dawn: state.dawn,
     catchDone: state.catchDone,
+    handSeen: state.handSeen,
+    turnDone: state.turnDone,
     noodleDone: state.noodleDone,
     noodleWaiting: !!N && !N.cleared && N.t > CONFIG.noodle.hintAfterSeconds,
     talkLong: (mic.talkSeconds > 5) || (sim.talk && debug.mouseSim),

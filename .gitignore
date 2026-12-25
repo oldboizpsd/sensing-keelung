@@ -1,5 +1,7 @@
 node_modules/
 public/vendor/
+# 字體是個人授權，不能散布
+public/assets/fonts/*.otf
 .DS_Store
 ._*
 cards/

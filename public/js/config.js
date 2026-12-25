@@ -59,14 +59,22 @@ export const CONFIG = {
     quietLevel: 0.015, // 低於這個算安靜
   },
 
-  // 伸手接雨：手掌停住多久開始接到雨
-  catchRain: { holdSeconds: 1.2, maxSpeed: 0.006 },
+  // 伸手接雨：手掌停住多久開始接到雨；maxSpeed 是手每一格最多晃多少還算停住
+  catchRain: { holdSeconds: 0.9, maxSpeed: 0.012 },
 
   // 指著點菜：食指指著同一個地方多久
-  point: { dwellSeconds: 1.2, maxMove: 0.06 },
+  point: { dwellSeconds: 0.9, maxMove: 0.08 },
+
+  // 提示：at 是觀眾開始探索後第幾秒（或換到這個場景後第幾秒）出現；沒做到的話隔 repeatAfter 秒再提醒，最多 maxTimes 次
+  hints: {
+    showSeconds: 7,
+    repeatAfter: 14,
+    maxTimes: 2,
+    at: { hands: 5, catch: 4, wipe: 12, turn: 3, point: 6, fist: 20 },
+  },
 
   // 吹涼乾麵
-  noodle: { hintAfterSeconds: 8, autoClearSeconds: 20, showSeconds: 14 },
+  noodle: { hintAfterSeconds: 4, autoClearSeconds: 20, showSeconds: 14 },
 
   // 鐵捲門：等觀眾抬手多久，沒抬就自己拉起來；兩手要一起往上抬多少（畫面高度比例）
   shutter: { waitSeconds: 8, liftDistance: 0.16 },

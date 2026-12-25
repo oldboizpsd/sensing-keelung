@@ -1,5 +1,5 @@
 // 照片、聲音和文案。
-// ⚠ 文案（COPY、細節小字、NOODLE）目前都是 Claude 寫的草稿（設計文件「文案」一段），確認後直接改這裡。
+// 所有文案集中在這裡：場景的細節小字、乾麵的氣味字詞、提示和結尾的句子。
 // ⚠ assets/temp/ 底下都是暫用素材，換檔時檔名保持一樣就不用改程式（見 TEMP_ASSETS.md）。
 
 const P = (f) => `assets/photos/${f}`;
@@ -72,8 +72,8 @@ export const NOODLE = {
   src: T('noodle_1.jpg'),
   focus: [0.5, 0.55],
   temp: true,
-  smells: ['蔥', '豬油', '熱湯', '雨後潮濕的騎樓'], // Claude 草稿
-  line: '和爸爸吃完這碗，才走去買飲料。', // Claude 草稿
+  smells: ['蔥', '豬油', '熱湯', '雨後潮濕的騎樓'],
+  line: '和爸爸吃完這碗，才走去買飲料。',
 };
 
 // 長的環境音（用串流播放）
@@ -97,18 +97,32 @@ export const SFX = {
 };
 
 export const COPY = {
-  idle: '站過來一點。',
   wake: '先不要動，看看這裡。',
-  hintWipe: '用手擦擦看。',
-  hintFist: '把手握起來，可以收下一塊。',
-  hintTurn: '轉頭，聽聽看兩邊。',
+  // 觀眾還沒站過來時，畫面上的操作說明
+  guide: {
+    title: '用身體看這座城市',
+    steps: [
+      { icon: 'stand', text: '一個人站到螢幕前' },
+      { icon: 'still', text: '停下來，畫面才會對焦' },
+      { icon: 'hands', text: '把手舉到胸前' },
+      { icon: 'turn', text: '跟著下方的提示，用手和頭' },
+    ],
+    call: '站過來一點。',
+  },
+  // 提示：key 同時是圖示的名字（icons.js）
+  hints: {
+    hands: '把手舉到胸前，讓鏡頭看到。',
+    catch: '手掌張開伸出來，停一下，接住雨。',
+    wipe: '手掌左右揮一揮，擦掉玻璃上的霧。',
+    fist: '把手握起來，收下眼前這一塊。',
+    turn: '頭往左、往右轉，聽聽兩邊。',
+    point: '伸出食指，指著一攤停一下。',
+    blow: '對著麥克風吹一口氣。',
+    quiet: '安靜一下，聽聽看。',
+    lift: '兩隻手一起，往上抬。',
+  },
   dawn: '天亮了。',
   stripFull: '收滿了。',
-  hintCatch: '把手伸出來，停一下。',
-  hintPoint: '用手指指看，想吃哪一攤？',
-  hintBlow: '對著它吹一口。',
-  hintQuiet: '安靜一下，聽聽看。',
-  hintShutter: '兩隻手一起，往上抬。',
   question: '你住的地方，有沒有一個大家經過卻很少停下來看的地方？',
   questionHow: '點頭，或搖頭。',
   stayNod: '你的身影會留在這條街上，到今天收工。',

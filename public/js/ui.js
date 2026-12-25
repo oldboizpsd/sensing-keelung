@@ -1,19 +1,39 @@
-// 畫面上的字：提示、細節小字、場景名稱；以及手的位置（小圓圈，讓觀眾知道鏡頭看到他的手）。
+import { COPY } from './content.js';
+import { ICONS } from './icons.js';
+
+// 畫面上的字：操作說明、提示、細節小字、場景名稱；以及手的位置（小圓圈，讓觀眾知道鏡頭看到他的手）。
 export class UI {
   constructor() {
     this.hint = document.getElementById('hint');
     this.detail = document.getElementById('detail');
     this.scene = document.getElementById('scene');
+    this.guide = document.getElementById('guide');
     this.handEls = [...document.querySelectorAll('.hand')];
+    this._buildGuide();
+    this._guideOn = null;
     this._hintText = '';
     this._detailText = '';
     this._sceneText = '';
   }
 
-  setHint(text) {
+  // 沒有人的時候顯示的操作說明
+  _buildGuide() {
+    const g = COPY.guide;
+    const steps = g.steps.map((st, i) => `<li><span class="no">${i + 1}</span>${ICONS[st.icon]}<p>${st.text}</p></li>`).join('');
+    this.guide.innerHTML = `<h2>${g.title}</h2><ol>${steps}</ol><p class="call">${g.call}</p>`;
+  }
+
+  showGuide(on) {
+    if (on === this._guideOn) return;
+    this._guideOn = on;
+    this.guide.classList.toggle('on', on);
+  }
+
+  // 提示：圖示＋一句話
+  setHint(text, icon) {
     if (text === this._hintText) return;
     this._hintText = text;
-    this._swap(this.hint, text);
+    this._swap(this.hint, text, text && icon ? `${ICONS[icon] || ''}<span>${text}</span>` : null);
   }
 
   setScene(text) {
@@ -52,11 +72,13 @@ export class UI {
     });
   }
 
-  _swap(el, text) {
+  // 先淡出，換字，再淡入；html 只用在自己組的圖示＋文字
+  _swap(el, text, html = null) {
     el.classList.remove('on');
     clearTimeout(el._t);
     el._t = setTimeout(() => {
-      el.textContent = text;
+      if (html) el.innerHTML = html;
+      else el.textContent = text;
       if (text) el.classList.add('on');
     }, text ? 500 : 0);
   }

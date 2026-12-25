@@ -52,7 +52,6 @@ export class Tracking {
         outputConfidenceMasks: true,
       });
       this.ready = true;
-      console.log('[tracking] 臉和人形準備好了');
       // 手勢模型比較大，晚一點載入，不擋主畫面
       this.gestures = await make(vision.GestureRecognizer, {
         baseOptions: { modelAssetPath: BASE + 'models/gesture_recognizer.task' },
@@ -62,7 +61,6 @@ export class Tracking {
         minTrackingConfidence: 0.5,
       });
       this.handsReady = true;
-      console.log('[tracking] 手勢準備好了');
     } catch (err) {
       this.error = err;
       console.warn('[tracking] 沒有 MediaPipe，改用動作量猜有沒有人。請執行 npm run setup。', err);
