@@ -8,7 +8,7 @@
 
 ## 怎麼玩
 
-沒有人站在螢幕前時，畫面會顯示操作說明。觀眾走近後，畫面下方會出現圖示和一句提示，告訴他現在可以做什麼；沒做到的話過一陣子會再提醒一次。一輪大約 2–3 分鐘：
+沒有人站在螢幕前時，畫面會顯示操作說明。觀眾走近後，畫面下方會出現圖示和一句提示，告訴他現在可以做什麼；沒做到的話過一陣子會再提醒一次。網頁一打開就會先出現畫面和操作說明，鏡頭、辨識模型和其他照片在背後載入；模型還沒好時，說明最下面會寫「鏡頭準備中」。一輪大約 2–3 分鐘：
 
 | 場景 | 長度 | 互動 |
 | --- | --- | --- |
@@ -29,7 +29,7 @@
 
 ```bash
 npm install
-npm run setup   # 把 MediaPipe 和 4 個模型下載到 public/vendor/，只做一次
+npm run setup   # 把 MediaPipe 和 3 個模型下載到 public/vendor/，只做一次
 npm start       # 打開 http://localhost:3000
 npm run kiosk   # 展場模式
 ```
@@ -79,7 +79,7 @@ public/assets/icons/   圖示的授權
 
 ## 字體和圖示
 
-- **字體**：全部用思源黑體（Noto Sans TC），重點用 Regular，次要的用 Light。授權是 SIL Open Font License，可以放進專案。只抽出常用的 5500 多個字，做成 `public/assets/fonts/` 裡的兩個 WOFF 檔，展場沒網路、電腦沒裝這套字也能正常顯示。授權全文在 `public/assets/fonts/OFL.txt`。
+- **字體**：全部用思源黑體（Noto Sans TC），重點用 Regular，次要的用 Light。授權是 SIL Open Font License，可以放進專案。只抽出作品裡用到的字，做成 `public/assets/fonts/` 裡的兩個 WOFF 檔（各約 340 KB），展場沒網路、電腦沒裝這套字也能正常顯示。改文案時如果用到新的字，那個字會改用電腦內建的黑體顯示。授權全文在 `public/assets/fonts/OFL.txt`。
 - **圖示**：用 Phosphor Icons（regular），MIT 授權。用到的 13 個圖示直接寫在 `public/js/icons.js` 裡，不用連網。授權全文在 `public/assets/icons/LICENSE`。
 
 ## 除錯

@@ -20,10 +20,17 @@ export class UI {
   _buildGuide() {
     const g = COPY.guide;
     const steps = g.steps.map((st, i) => `<li><span class="no">${i + 1}</span>${ICONS[st.icon]}<p>${st.text}</p></li>`).join('');
-    this.guide.innerHTML = `<h2>${g.title}</h2><ol>${steps}</ol><p class="call">${g.call}</p>`;
+    this.guide.innerHTML = `<h2>${g.title}</h2><ol>${steps}</ol><p class="call">${g.loading}</p>`;
+    this._call = this.guide.querySelector('.call');
+    this._ready = false;
   }
 
-  showGuide(on) {
+  // ready：辨識模型載好了沒；還沒好時最下面一行寫「準備中」
+  showGuide(on, ready = true) {
+    if (ready !== this._ready) {
+      this._ready = ready;
+      this._call.textContent = ready ? COPY.guide.call : COPY.guide.loading;
+    }
     if (on === this._guideOn) return;
     this._guideOn = on;
     this.guide.classList.toggle('on', on);

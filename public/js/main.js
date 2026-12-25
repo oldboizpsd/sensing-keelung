@@ -101,20 +101,20 @@ const prevHands = new Map();
 async function boot() {
   ui.showGuide(true);
   ui.setScene(SCENES[0].title);
-  const srcs = new Set([NOODLE.src]);
-  for (const s of SCENES) {
-    s.photos.forEach((p) => srcs.add(p.src));
-    s.fills.forEach((f) => srcs.add(f));
-  }
-  await Promise.all([...srcs].map(async (src) => {
+  const load = async (src) => {
+    if (images.has(src)) return;
     const im = await loadImage(src);
     if (im) { images.set(src, im); renderer.photo(im); }
-  }));
-  camOK = !!(await startCamera(video));
-  tracking.init(); // 背景載入，不擋畫面
+  };
+  // 第一張照片一載好就開始畫，其他照片、鏡頭和辨識模型都在背後載入，不讓觀眾乾等
+  await Promise.all([load(SCENES[0].photos[0].src), load(SCENES[0].fills[0])]);
+  requestAnimationFrame(frame);
+  startCamera(video).then((ok) => { camOK = !!ok; });
+  tracking.init();
   mic.start();
   audio.resume();
-  requestAnimationFrame(frame);
+  const rest = [NOODLE.src, ...SCENES.flatMap((s) => [...s.photos.map((p) => p.src), ...s.fills])];
+  for (const src of rest) await load(src); // 照順序載，先用到的先到
 }
 
 function setPhase(p, now) {
@@ -389,7 +389,7 @@ function frame(now) {
   ui.setHands(hands, present && state.phase !== 'idle' && !ending.active);
   if (exploring && hands.length) state.handSeen = true;
   if (exploring && Math.abs(yaw) > 0.5) state.turnDone = true;
-  ui.showGuide(state.phase === 'idle');
+  ui.showGuide(state.phase === 'idle', tracking.ready || !!tracking.error);
 
   // ---- 11. 天亮 → 結尾 ----
   if (curScene.id === 'dawn' && exploring && !ending.active && ending.stage !== 'done' && state.sceneTime > 1.5 && !state.shutter) {

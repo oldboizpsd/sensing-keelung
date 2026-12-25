@@ -9,8 +9,6 @@ const VENDOR = path.join(ROOT, 'public', 'vendor', 'mediapipe');
 const SRC = path.join(ROOT, 'node_modules', '@mediapipe', 'tasks-vision');
 
 const MODELS = {
-  'blaze_face_short_range.tflite':
-    'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite',
   'selfie_segmenter.tflite':
     'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite',
   'gesture_recognizer.task':

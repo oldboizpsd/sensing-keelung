@@ -108,6 +108,7 @@ export const COPY = {
       { icon: 'turn', text: '跟著下方的提示，用手和頭' },
     ],
     call: '站過來一點。',
+    loading: '鏡頭準備中，請稍等⋯',
   },
   // 提示：key 同時是圖示的名字（icons.js）
   hints: {
